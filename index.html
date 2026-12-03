@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Personal portfolio of a data scientist focused on analytics, statistical modeling, and clear, useful insights.">
+  <title>Alex Morgan | Data Scientist</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #111a2e;
+      --panel-2: #151f35;
+      --text: #edf2fb;
+      --muted: #9ba9bf;
+      --line: rgba(183, 199, 222, .14);
+      --accent: #72e0c1;
+      --accent-2: #a8b8ff;
+      --max: 1080px;
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 85% 8%, rgba(114,224,193,.10), transparent 34rem),
+        radial-gradient(ellipse at 8% 45%, rgba(168,184,255,.08), transparent 30rem),
+        var(--bg);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .site-header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(11,16,32,.82);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-wrap {
+      max-width: var(--max); margin: auto; padding: 0 28px;
+      min-height: 72px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand { font-weight: 800; letter-spacing: -.06em; font-size: 1.05rem; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; align-items: center; gap: 8px; list-style: none; margin: 0; padding: 0; }
+    .nav-links > li { position: relative; }
+    .nav-link, .projects-toggle {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 0; background: transparent; color: var(--muted);
+      padding: 11px 14px; border-radius: 9px; font: inherit; font-size: .88rem; cursor: pointer;
+      transition: color .2s ease, background .2s ease;
+    }
+    .nav-link:hover, .nav-link:focus-visible, .projects-toggle:hover, .projects-toggle:focus-visible,
+    .nav-link.active { color: var(--text); background: rgba(255,255,255,.06); outline: none; }
+    .chevron { font-size: .7rem; transition: transform .2s ease; }
+    .projects-menu {
+      position: absolute; top: calc(100% + 10px); left: 0; min-width: 245px;
+      padding: 8px; margin: 0; list-style: none;
+      background: #121c31; border: 1px solid var(--line); border-radius: 13px;
+      box-shadow: 0 18px 50px rgba(0,0,0,.38);
+      opacity: 0; visibility: hidden; transform: translateY(7px);
+      transition: .18s ease;
+    }
+    .projects-menu a { display: block; padding: 10px 12px; border-radius: 8px; color: var(--muted); font-size: .82rem; }
+    .projects-menu a:hover, .projects-menu a:focus-visible { background: rgba(114,224,193,.10); color: var(--accent); outline: none; }
+    .has-menu:hover .projects-menu, .has-menu:focus-within .projects-menu, .has-menu.open .projects-menu {
+      opacity: 1; visibility: visible; transform: translateY(0);
+    }
+    .has-menu:hover .chevron, .has-menu.open .chevron { transform: rotate(180deg); }
+    .menu-button {
+      display: none; border: 1px solid var(--line); background: var(--panel);
+      color: var(--text); border-radius: 9px; padding: 8px 11px; font: inherit; cursor: pointer;
+    }
+    main { max-width: var(--max); margin: auto; padding: 0 28px; }
+    .hero { min-height: 590px; display: grid; align-content: center; padding: 90px 0 100px; }
+    .eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: .16em; font-size: .72rem; font-weight: 700; }
+    h1 { max-width: 850px; margin: 20px 0; font-size: clamp(2.5rem, 7vw, 5.7rem); line-height: 1.06; letter-spacing: -.075em; }
+    h1 .highlight { color: var(--accent); }
+    .intro { max-width: 690px; color: var(--muted); font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: clamp(1rem, 2vw, 1.2rem); line-height: 1.8; }
+    .cursor { display: inline-block; width: 3px; height: .9em; background: var(--accent); margin-left: 5px; vertical-align: -.05em; animation: blink 1s steps(2) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 12px 17px; border-radius: 9px; font-size: .85rem; font-weight: 700; border: 1px solid var(--line); transition: transform .2s, border-color .2s, background .2s; }
+    .button:hover { transform: translateY(-2px); border-color: rgba(114,224,193,.55); }
+    .button.primary { background: var(--accent); color: #071510; border-color: var(--accent); }
+    .section { padding: 70px 0; border-top: 1px solid var(--line); }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 28px; }
+    h2 { margin: 8px 0 0; font-size: clamp(1.7rem, 4vw, 2.6rem); letter-spacing: -.06em; }
+    .section-note { color: var(--muted); font-size: .78rem; }
+    .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .project-card { padding: 23px; min-height: 240px; background: linear-gradient(145deg, rgba(21,31,53,.96), rgba(15,23,40,.92)); border: 1px solid var(--line); border-radius: 14px; display: flex; flex-direction: column; transition: transform .2s, border-color .2s; }
+    .project-card:hover { transform: translateY(-4px); border-color: rgba(114,224,193,.45); }
+    .project-number { color: var(--accent); font-size: .72rem; }
+    .project-card h3 { margin: 15px 0 8px; font-size: 1.05rem; letter-spacing: -.04em; }
+    .project-card p { color: var(--muted); font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: .9rem; margin: 0 0 20px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; }
+    .tag { color: var(--accent-2); background: rgba(168,184,255,.09); padding: 4px 8px; border-radius: 5px; font-size: .68rem; }
+    .about-layout { display: grid; grid-template-columns: 1.1fr .9fr; gap: 50px; align-items: start; }
+    .about-copy { color: var(--muted); font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+    .about-copy p { margin-top: 0; }
+    .skill-panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+    .skill-panel h3 { margin: 0 0 14px; font-size: .9rem; }
+    .skill-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill-list span { border: 1px solid var(--line); color: var(--muted); border-radius: 7px; padding: 7px 10px; font-size: .75rem; }
+    footer { border-top: 1px solid var(--line); margin-top: 20px; }
+    .footer-inner { max-width: var(--max); margin: auto; padding: 30px 28px 38px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .footer-copy { color: var(--muted); font-size: .75rem; }
+    .socials { display: flex; gap: 18px; }
+    .socials a { color: var(--muted); font-size: .82rem; }
+    .socials a:hover { color: var(--accent); }
+    @media (max-width: 760px) {
+      .nav-wrap { min-height: 66px; padding: 0 20px; }
+      .menu-button { display: inline-flex; }
+      .nav-links { display: none; position: absolute; top: 66px; left: 0; right: 0; padding: 12px 20px 18px; background: rgba(11,16,32,.98); border-bottom: 1px solid var(--line); align-items: stretch; flex-direction: column; gap: 3px; }
+      .nav-links.show { display: flex; }
+      .nav-link, .projects-toggle { width: 100%; justify-content: space-between; text-align: left; }
+      .projects-menu { position: static; display: none; min-width: 0; margin: 4px 0 5px; box-shadow: none; transform: none; opacity: 1; visibility: visible; }
+      .has-menu.open .projects-menu { display: block; }
+      .has-menu:hover .projects-menu, .has-menu:focus-within .projects-menu { display: block; }
+      .hero { min-height: 530px; padding: 75px 0; }
+      main { padding: 0 20px; }
+      .project-grid { grid-template-columns: 1fr; }
+      .project-card { min-height: 205px; }
+      .about-layout { grid-template-columns: 1fr; gap: 24px; }
+      .footer-inner { padding: 26px 20px 32px; align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav-wrap" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Alex Morgan home">AM<span>.</span></a>
+      <button class="menu-button" id="menuButton" aria-expanded="false" aria-controls="navLinks" aria-label="Open navigation">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a class="nav-link active" href="#home">Home</a></li>
+        <li class="has-menu" id="projectsMenu">
+          <button class="projects-toggle" id="projectsToggle" aria-expanded="false" aria-haspopup="true">Projects <span class="chevron">⌄</span></button>
+          <ul class="projects-menu" aria-label="Project pages">
+            <li><a href="#project-1">01 / Customer Churn Prediction</a></li>
+            <li><a href="#project-2">02 / Time Series Forecasting</a></li>
+            <li><a href="#project-3">03 / Risk &amp; Claims Analysis</a></li>
+          </ul>
+        </li>
+        <li><a class="nav-link" href="#about">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="eyebrow">Data Scientist · Analytics · Statistical Modeling</div>
+      <h1>Turning complex data into <span class="highlight">clear decisions.</span><span class="cursor" aria-hidden="true"></span></h1>
+      <p class="intro">Hi, I’m Alex — a data scientist who enjoys finding the signal in the noise. I combine statistical thinking, thoughtful visualization, and practical machine learning to turn real-world questions into useful insights.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="#projects">Explore projects <span aria-hidden="true">↗</span></a>
+        <a class="button" href="mailto:hello@example.com">Get in touch <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="section-heading">
+        <div><div class="eyebrow">Selected work</div><h2>Projects</h2></div>
+        <div class="section-note">A few problems, explored with data.</div>
+      </div>
+      <div class="project-grid">
+        <article class="project-card" id="project-1">
+          <div class="project-number">01 — CLASSIFICATION</div>
+          <h3>Customer Churn Prediction</h3>
+          <p>Build a classification workflow to identify customers at risk of leaving and explain the factors behind the predictions.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">Model evaluation</span></div>
+        </article>
+        <article class="project-card" id="project-2">
+          <div class="project-number">02 — FORECASTING</div>
+          <h3>Time Series Forecasting</h3>
+          <p>Explore trend and seasonality, compare forecasting approaches, and communicate uncertainty around future demand.</p>
+          <div class="tags"><span class="tag">R</span><span class="tag">Time series</span><span class="tag">Visualization</span></div>
+        </article>
+        <article class="project-card" id="project-3">
+          <div class="project-number">03 — RISK ANALYTICS</div>
+          <h3>Risk &amp; Claims Analysis</h3>
+          <p>Investigate claim frequency and severity patterns to surface portfolio trends and support data-informed decisions.</p>
+          <div class="tags"><span class="tag">Statistics</span><span class="tag">SQL</span><span class="tag">Analytics</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="about-layout">
+        <div>
+          <div class="eyebrow">A little about me</div>
+          <h2>Curious by nature.<br>Analytical by habit.</h2>
+          <div class="about-copy">
+            <p>I’m interested in the intersection of data science, statistics, and decision-making. I like working from a clear question, understanding the data behind it, and building an analysis that someone can actually use.</p>
+            <p>This portfolio is a starting point. Replace the sample project summaries with your own work, add links to project write-ups, and make the contact details yours.</p>
+          </div>
+        </div>
+        <aside class="skill-panel">
+          <h3>TOOLS &amp; METHODS</h3>
+          <div class="skill-list">
+            <span>Python</span><span>R</span><span>SQL</span><span>Excel</span>
+            <span>Statistical modeling</span><span>Machine learning</span><span>Data visualization</span><span>Forecasting</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div><div class="brand">AM<span>.</span></div><div class="footer-copy">© <span id="year"></span> Alex Morgan. Built with curiosity.</div></div>
+      <div class="socials">
+        <a href="https://www.linkedin.com/in/your-username/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="mailto:hello@example.com">Email ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.getElementById('menuButton');
+    const navLinks = document.getElementById('navLinks');
+    const projectsMenu = document.getElementById('projectsMenu');
+    const projectsToggle = document.getElementById('projectsToggle');
+
+    menuButton.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('show');
+      menuButton.setAttribute('aria-expanded', String(open));
+      menuButton.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+    });
+    projectsToggle.addEventListener('click', () => {
+      const open = projectsMenu.classList.toggle('open');
+      projectsToggle.setAttribute('aria-expanded', String(open));
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('show');
+        menuButton.setAttribute('aria-expanded', 'false');
+        projectsMenu.classList.remove('open');
+        projectsToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
